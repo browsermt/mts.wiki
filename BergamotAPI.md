@@ -28,9 +28,29 @@ The response replicates the input structure but replaces the value of "text" as 
   - one sentence per line if inputFormat was `sentence`
   - one paragraph per line if inputFormat was `paragraph`
   - empty-line separated paragraphs with one sentence per line each if inputFormat was `wrappedText` (default)
-- otherwise, the response is a list of _Paragraphs_, where each _Paragraph_ is a list of _Sentence Translations_, and each _Sentence Translation_ is as 
+- otherwise, the response is a list of _Paragraphs_, where each _Paragraph_ is a list of _Sentence Translations_, and each _Sentence Translation_ is as follows. Note that the properties "original" and "originalTokenized" are lists, because Marian in principle could accommodate multi-input translation with multiple input strings for a single translation item. Currently, the server accommodates only single-input translation; the use of lists here is looking into the future, where we don't want to make major changes to the API.
+  ```
+  { "original": [<original input sentence>, ...],
+    "originalTokenized": [[<original input sentence as tokenized>, ...]],
+    "nBest": [<list of n-best translations>],
+    "errors": [<list of non-fatal error messages from the translation server, if any>],
+    "warnings": [<list of warnings from the translation server>]
+  }
+  ```
+  Each element of the "nBest" property above is structured as follows (elements are present only if requested).
+  Note that the "wordAlignment" and "softAlignment" properties are lists of alignments, each mapping to the respective element in the originalTokenized list. Currently, Marian supports only alignment to the first input element, and, in the case of ensemble decoders, only the alignment reported by the first model in the ensemble.
+  ```
+  { "sentenceScore": <float>,
+    "translation": <string>,
+    "translationTokenized": [<list of tokens <string>],
+    "wordScores": [<list of floats with word score for each output token>],
+    "wordAligment": [[<list of mappings from translation tokens to original tokens>]],
+    "softAlignment": [list of soft alignemnt matrices (lists if lists) with alignment distribution from target position to respective source positions]
+    "errors": [<list of non-fatal error messages from the translation server, if any>],
+    "warnings": [<list of warnings from the translation server>]
+  }
+  ```
 
-an n-best list of translations (it's a list even if nBest is 1, to make client side processing easier, because the response structure is the same irrespective of the value of nBest.
-
+  Each word alignment is a vector of integers mapping from target token positions to source token positions; unaligned tokens have the value -1.
 
                  
