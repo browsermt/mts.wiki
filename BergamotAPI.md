@@ -9,6 +9,7 @@ You POST and receive MIME type `application/json`.
                  "[returnWordAlignment]": true|false,
                  "[returnSentenceScore]": true|false,
                  "[returnSoftAlignment]": true|false,
+                 "[returnQualityEstimate": true|false,
                  "[returnWordScores]": true|false,
                  "[returnTokenization]": true|false,
                  "[returnOriginal]": true|false },
@@ -41,6 +42,7 @@ The response replicates the input structure but replaces the value of "text" as 
   Note that the "wordAlignment" and "softAlignment" properties are lists of alignments, each mapping to the respective element in the originalTokenized list. Currently, Marian supports only alignment to the first input element, and, in the case of ensemble decoders, only the alignment reported by the first model in the ensemble.
   ```
   { "sentenceScore": <float>,
+    "sentenceQualityScore": integer,
     "translation": <string>,
     "translationTokenized": [<list of tokens <string>],
     "wordScores": [<list of floats with word score for each output token>],
