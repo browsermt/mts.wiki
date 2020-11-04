@@ -17,11 +17,11 @@ Install MKL, somehow. Then compile with
 cmake .. -DUSE_SENTENCEPIECE=ON -DCOMPILE_CUDA=OFF -DPROTOBUF_LIBRARY=/usr/lib/x86_64-linux-gnu/libprotobuf.so -DPROTOBUF_INCLUDE_DIR=/usr/include -DPROTOBUF_PROTOC_EXECUTABLE=/usr/bin/protoc -DUSE_FBGEMM=OFF
 ```
 
-# MTS compile on CSD3
+### On CSD3
 
 The following sets the environment on CSD3 to compile
 [browsermt/mts@06337f](https://github.com/browsermt/mts/tree/06337fe848922df6277394bce3a9b0a92f96c372),
-, which was master at the time of writing this document.
+, which was master at the time of writing this part.
 
 ```bash
 #!/bin/bash
